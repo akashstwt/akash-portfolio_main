@@ -240,7 +240,7 @@ const FeaturedCard = ({ project, flip }: { project: FeaturedProject; flip: boole
       {/* Content side */}
       <div className="md:absolute py-4 md:grid md:grid-cols-12 w-full h-full content-center">
         {/* background for text in mobile responsive */}
-        <div className={`absolute w-full h-full bg-opacity-70 z-0 ${flip ? "" : "md:order-2"}`}>
+        <div className={`absolute w-full h-full z-0 ${flip ? "" : "md:order-2"}`}>
           <ProjectImage project={project} />
         </div>
         <div

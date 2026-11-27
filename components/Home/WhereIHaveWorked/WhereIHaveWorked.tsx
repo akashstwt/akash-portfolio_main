@@ -1,5 +1,5 @@
 import React from "react";
-import { motion } from "../../../node_modules/framer-motion/dist/framer-motion";
+import { motion } from "framer-motion";
 import ArrowIcon from "../../Icons/ArrowIcon";
 import FeverTokens from "./Descriptions/Permissionless";
 // import EnsVision from "./Descriptions/EngxLab"; // EngxLab — commented out, re-enable later
@@ -52,37 +52,39 @@ export default function WhereIHaveWorked() {
   );
 }
 
+const CompanyButton = props => {
+  return (
+    <button
+      onClick={() => {
+        props.setBarPosition(props.BarPosition);
+        props.setBarAbovePosition(props.BarAvobePosition);
+        props.setDescriptionJob(props.DescriptionJob);
+        props.setCompanyNameBackgroundColorGreen(props.CompanyNameBackgroundColorGreen);
+      }}
+      className={`flex-none sm:text-sm text-xs text-center md:text-left  hover:text-AAsecondary
+             hover:bg-ResumeButtonHover rounded  font-mono  
+             py-3 md:pl-6 md:px-4 md:w-44 w-32 duration-500
+             ${
+               props.companyNameBackgroundColorGreen[props.ButtonOrderOfcompanyNameBackgroundColorGreen]
+                 ? "bg-ResumeButtonHover text-AAsecondary"
+                 : "text-gray-500"
+             }`}
+    >
+      {props.CompanyName}
+    </button>
+  );
+};
+
 const CompaniesBar = props => {
-  const [barPosition, setBarPosition] = React.useState<Number>(-8); // Green bar position by the default it's -20px
-  const [barAbovePosition, setBarAbovePosition] = React.useState<Number>(0);
+  const [barPosition, setBarPosition] = React.useState<number>(-8); // Green bar position by the default it's -20px
+  const [barAbovePosition, setBarAbovePosition] = React.useState<number>(0);
   const [companyNameBackgroundColorGreen, setCompanyNameBackgroundColorGreen] = React.useState<boolean[]>([
     true, // VayuxiERP
     // false, // EngxLab — commented out, re-enable later
     false, // Permissionless
     false, // Gitcode
   ]);
-  const CompanyButton = props => {
-    return (
-      <button
-        onClick={() => {
-          setBarPosition(props.BarPosition);
-          setBarAbovePosition(props.BarAvobePosition);
-          props.setDescriptionJob(props.DescriptionJob);
-          setCompanyNameBackgroundColorGreen(props.CompanyNameBackgroundColorGreen);
-        }}
-        className={`flex-none sm:text-sm text-xs text-center md:text-left  hover:text-AAsecondary
-             hover:bg-ResumeButtonHover rounded  font-mono  
-             py-3 md:pl-6 md:px-4 md:w-44 w-32 duration-500
-             ${
-               companyNameBackgroundColorGreen[props.ButtonOrderOfcompanyNameBackgroundColorGreen]
-                 ? "bg-ResumeButtonHover text-AAsecondary"
-                 : "text-gray-500"
-             }`}
-      >
-        {props.CompanyName}
-      </button>
-    );
-  };
+  const shared = { setBarPosition, setBarAbovePosition, setCompanyNameBackgroundColorGreen, companyNameBackgroundColorGreen };
 
   return (
     <div
@@ -114,6 +116,7 @@ const CompaniesBar = props => {
             DescriptionJob="VayuxiERP"
             CompanyNameBackgroundColorGreen={[true, false, false]}
             setDescriptionJob={props.setDescriptionJob}
+            {...shared}
           />
           {/* EngxLab — commented out, re-enable later
           <CompanyButton
@@ -124,6 +127,7 @@ const CompaniesBar = props => {
             DescriptionJob="Vision"
             CompanyNameBackgroundColorGreen={[false, true, false, false]}
             setDescriptionJob={props.setDescriptionJob}
+            {...shared}
           />
           */}
           <CompanyButton
@@ -134,6 +138,7 @@ const CompaniesBar = props => {
             DescriptionJob="FeverTokens"
             CompanyNameBackgroundColorGreen={[false, true, false]}
             setDescriptionJob={props.setDescriptionJob}
+            {...shared}
           />
           <CompanyButton
             ButtonOrderOfcompanyNameBackgroundColorGreen={2}
@@ -143,6 +148,7 @@ const CompaniesBar = props => {
             DescriptionJob="Fantasia"
             CompanyNameBackgroundColorGreen={[false, false, true]}
             setDescriptionJob={props.setDescriptionJob}
+            {...shared}
           />
         </div>
         <div className="block md:hidden h-0.5 rounded bg-gray-500">

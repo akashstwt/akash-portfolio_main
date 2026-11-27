@@ -1,15 +1,12 @@
 import React, { useEffect, useState } from "react";
 import ArrowIcon from "../../Icons/ArrowIcon";
 export default function GetInTouch() {
-  const [isAndroidWebView, setIsAndroidWebView] = useState(false);
-
-  useEffect(() => {
+  const [isAndroidWebView] = useState(() => {
+    if (typeof navigator === "undefined") return false;
     const userAgent = navigator.userAgent || navigator.vendor;
     // Check for Android WebView by inspecting the user agent
-    if (/android/i.test(userAgent) && /wv/.test(userAgent)) {
-      setIsAndroidWebView(true);
-    }
-  }, []);
+    return /android/i.test(userAgent) && /wv/.test(userAgent);
+  });
   return (
     <div
       id="GetInTouchSection"

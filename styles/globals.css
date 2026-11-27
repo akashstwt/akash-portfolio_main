@@ -1,13 +1,31 @@
 @import url("https://fonts.googleapis.com/css2?family=Lato:wght@400;900&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Lato&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&display=swap");
-
-
 @import url('https://fonts.googleapis.com/css2?family=Arimo&display=swap');
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@plugin "tailwind-scrollbar";
+@plugin "tailwind-scrollbar-hide";
+
+@theme {
+  --font-Header: "Lato", sans-serif;
+  --font-Text2: "Lato", sans-serif;
+  --font-About: "Playfair Display", serif;
+  --font-Arimo: "Arimo", sans-serif;
+
+  --color-AAprimary: #0b192f;
+  --color-AAsecondary: #64ffda;
+  --color-AAError: #ff6489;
+  --color-AAtertiary: #112340;
+  --color-ResumeButtonHover: #153040;
+  --color-MobileNavBarColor: #112340;
+  --color-StartupBackground: #020c1b;
+
+  --breakpoint-3xl: 1920px;
+  --breakpoint-4xl: 2560px;
+  --breakpoint-5xl: 3840px;
+}
 
 @layer base {
   html {

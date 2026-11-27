@@ -1,33 +1,31 @@
 import React from "react";
-import { motion } from "../../../node_modules/framer-motion/dist/framer-motion";
+import { motion } from "framer-motion";
 export default function ThisCantBeReached() {
   const [ShowText, setShowText] = React.useState(false);
-  let CenterWidth = 0;
-  let CenterHeight = 0;
+  const [CenterWidth, setCenterWidth] = React.useState(0);
+  const [CenterHeight, setCenterHeight] = React.useState(0);
   React.useEffect(() => {
     setTimeout(function () {
       setShowText(true);
     }, 1000);
+    // Measured in an effect so SSR and client render the same initial markup
+    if (window.innerHeight > 640) {
+      setCenterHeight(window.innerHeight / 2 - 160 - 20);
+    } else {
+      setCenterHeight(window.innerHeight / 2 - 64 - 20);
+    }
+    if (window.innerWidth > 1280) {
+      setCenterWidth(window.innerWidth / 2 - 384 - 18);
+    } else if (window.innerWidth > 1024) {
+      setCenterWidth(window.innerWidth / 2 - 192 - 18);
+    } else if (window.innerWidth > 768) {
+      setCenterWidth(window.innerWidth / 2 - 144 - 18);
+    } else if (window.innerWidth > 640) {
+      setCenterWidth(window.innerWidth / 2 - 96 - 18);
+    } else {
+      setCenterWidth(window.innerWidth / 2 - 16 - 18);
+    }
   }, []);
-  if (typeof window !== "undefined") {
-    if(window.innerHeight>640){
-      CenterHeight = (window.innerHeight)/2-160-20;
-    }else{
-      CenterHeight = (window.innerHeight)/2-64-20;
-    }
-    if(window.innerWidth>1280){
-      CenterWidth = (window.innerWidth)/2-384-18;
-    }else if(window.innerWidth>1024){
-      CenterWidth = (window.innerWidth)/2-192-18;
-    }else if(window.innerWidth>768){
-      CenterWidth = (window.innerWidth)/2-144-18;
-    }else if(window.innerWidth>640){
-      CenterWidth = (window.innerWidth)/2-96-18;
-    }else{
-      CenterWidth = (window.innerWidth)/2-16-18;
-    }
-    
-  }
  
   return (
     <motion.div
