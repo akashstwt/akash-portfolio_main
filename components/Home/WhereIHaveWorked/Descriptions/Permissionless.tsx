@@ -21,6 +21,7 @@ export default function Permissionless() {
     keywords: ["team collaboration", "Firebase", "push notifications", "local storage", "agile"],
   },
 ];
+const tags = ["Flutter", "Dart", "Provider", "Riverpod", "Firebase"];
 
 
   return (
@@ -29,7 +30,7 @@ export default function Permissionless() {
         <div className="flex flex-col spacey-y-2">
           {/* Title */}
           <span className="text-gray-100 sm:text-lg text-sm font-Arimo tracking-wide">
-          Flutter / Frontend Devloper <span className="text-AAsecondary"></span>
+          Flutter / Frontend Developer <span className="text-AAsecondary">@ Permissionless</span>
           </span>
           {/* Date */}
           <span className="font-mono text-xs text-gray-500">Dec 2024 - May 2025</span>
@@ -57,6 +58,11 @@ export default function Permissionless() {
               </div>
             );
           })}
+        </div>
+        <div className="flex flex-wrap font-mono text-xs text-AAsecondary space-x-4">
+          {tags.map(tag => (
+            <span key={tag}>{tag}</span>
+          ))}
         </div>
       </div>
     </>

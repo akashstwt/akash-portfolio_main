@@ -5,22 +5,19 @@ import { getTasksTextWithHighlightedKeyword } from "./taskAndType";
 export default function VayuxiERP() {
   const tasks = [
     {
-      text: "Lead the development of a specialized mobile application for on-site workers and contractors, streamlining operations and bridging field operations with smart ERP solutions.",
-      keywords: ["mobile application", "on-site workers", "contractors", "ERP solutions"],
+      text: "Lead development of a mobile app for on-site workers and contractors, connected to ERP workflows.",
+      keywords: ["mobile app", "on-site workers", "contractors", "ERP workflows"],
     },
     {
-      text: "Enabled workers to easily calculate area and length of complex machinery for precise lubrication using heating fabrics.",
-      keywords: ["calculate area", "length", "complex machinery", "lubrication", "heating fabrics"],
+      text: "Built tools to calculate the area and length of complex machinery for lubrication using heating fabrics.",
+      keywords: ["calculate", "complex machinery", "lubrication", "heating fabrics"],
     },
     {
-      text: "Empowered contractors to track daily site data, monitor activities, and manage resources effectively.",
-      keywords: ["track daily site data", "monitor activities", "manage resources"],
-    },
-    {
-      text: "Delivered a user-friendly, real-time application focused on scalability, efficiency, and transparency in industrial workflows.",
-      keywords: ["user-friendly", "real-time", "scalability", "efficiency", "transparency", "industrial workflows"],
+      text: "Built contractor tools for daily site data, attendance, activities and resources.",
+      keywords: ["daily site data", "attendance", "activities", "resources"],
     },
   ];
+  const tags = ["React Native", "MongoDB", "OpenAI API"];
 
   return (
     <>
@@ -28,7 +25,7 @@ export default function VayuxiERP() {
         <div className="flex flex-col spacey-y-2">
           {/* Title */}
           <span className="text-gray-100 sm:text-lg text-sm font-Arimo tracking-wide">
-            Senior Application Developer <span className="text-AAsecondary">@ VAYUXI ERP PRIVATE LIMITED</span>
+            Senior Application Developer <span className="text-AAsecondary">@ Vayuxi ERP</span>
           </span>
           {/* Date */}
           <span className="font-mono text-xs text-gray-500">Jun 2025 - Present · Surat, Gujarat, India · Remote</span>
@@ -47,6 +44,11 @@ export default function VayuxiERP() {
               </div>
             );
           })}
+        </div>
+        <div className="flex flex-wrap font-mono text-xs text-AAsecondary space-x-4">
+          {tags.map(tag => (
+            <span key={tag}>{tag}</span>
+          ))}
         </div>
       </div>
     </>

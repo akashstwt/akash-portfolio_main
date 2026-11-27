@@ -1,6 +1,7 @@
 import React from "react";
 import { motion } from "../../../node_modules/framer-motion/dist/framer-motion";
 import Link from "next/link";
+import { Link as ReactScrollLink } from "react-scroll";
 import { useRouter } from "next/router";
 export default function MyName(props: { finishedLoading: boolean }) {
   const router = useRouter();
@@ -38,27 +39,11 @@ export default function MyName(props: { finishedLoading: boolean }) {
           opacity: { delay: props.finishedLoading ? 0 : 10.6, duration: props.finishedLoading ? 0 : 0.2 },
           y: { delay: props.finishedLoading ? 0 : 10.6, duration: props.finishedLoading ? 0 : 0.2 },
         }}
-        className="text-gray-400 font-bold text-3xl lg:text-7xl sm:text-5xl md:text-6xl mt-4"
+        className="text-gray-400 font-bold text-3xl lg:text-6xl sm:text-4xl md:text-5xl mt-4"
       >
-        I turn ideas into reality.
+        Full-Stack Developer | AI Developer
       </motion.h2>
 
-      {/* <motion.h3
-        initial={{ y: 10, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{
-          opacity: { delay: props.finishedLoading ? 0 : 10.7, duration: props.finishedLoading ? 0 : 0.2 },
-          y: { delay: props.finishedLoading ? 0 : 10.7, duration: props.finishedLoading ? 0 : 0.2 },
-        }}
-        className="text-gray-400 font-Header text-sm md:text-lg sm:text-md mt-10 tracking-wider"
-      >
-        I&apos;m a <span className="text-AAsecondary">software engineer</span>, with strong problem-solving skills. I
-        specialize in building great digital experiences, <br className="2xl:block hidden" />
-        both in <span className="text-AAsecondary">front-end</span> and{" "}
-        <span className="text-AAsecondary">back-end</span> development. I work with different technologies, including
-        <span className="text-AAsecondary"> web3</span> and regular <br className="2xl:block hidden" /> web
-        applications. I enjoy working on projects that bring new ideas and high-quality results.
-      </motion.h3> */}
       <motion.h3
         initial={{ y: 10, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
@@ -68,12 +53,17 @@ export default function MyName(props: { finishedLoading: boolean }) {
         }}
         className="text-gray-400 font-Header text-sm md:text-lg sm:text-md mt-10 tracking-wider "
       >
-  I&apos;m a <span className="text-AAsecondary">Full Stack Developer</span> passionate about building robust, scalable, and high-performance digital solutions across the web.
-  <br className="3xl:block hidden" /> I specialize in designing and developing end-to-end applications, seamlessly integrating <span className="text-AAsecondary">Frontend</span> and <span className="text-AAsecondary">Backend</span> technologies to deliver complete products.
-  <br className="3xl:block hidden" /> My expertise includes crafting responsive, user-friendly interfaces with a strong focus on <span className="text-AAsecondary">UI/UX</span> and performance, as well as architecting efficient backend systems.
-  <br className="3xl:block hidden" /> As a secondary focus, I&apos;m also a <span className="text-AAsecondary">Flutter Developer</span>, building cross-platform mobile apps that are fast, interactive, and visually engaging.
-  <br className="3xl:block hidden" /> I thrive on solving complex challenges, collaborating with teams, and turning ideas into <span className="text-AAsecondary">real-world solutions</span>.
-  <br className="3xl:block hidden" /> I&apos;m excited to contribute to impactful projects that drive innovation and push the boundaries of what technology can do.
+        I build <span className="text-AAsecondary">web platforms</span>,{" "}
+        <span className="text-AAsecondary">mobile apps</span> and{" "}
+        <span className="text-AAsecondary">AI products</span>: AI agents, RAG assistants and B2B commerce systems using{" "}
+        <span className="text-AAsecondary">Next.js</span>, <span className="text-AAsecondary">TypeScript</span>,{" "}
+        <span className="text-AAsecondary">Node.js</span> and{" "}
+        <span className="text-AAsecondary">Python/FastAPI</span>.
+        <br className="3xl:block hidden" /> Currently working as a{" "}
+        <span className="text-AAsecondary">freelancer</span>.
+        {/* Vayuxi ERP — commented out, re-enable later:
+        Currently Senior Application Developer at Vayuxi ERP.
+        */}
       </motion.h3>
       <motion.div
         initial={{ y: 10, opacity: 0 }}
@@ -82,13 +72,18 @@ export default function MyName(props: { finishedLoading: boolean }) {
           opacity: { delay: props.finishedLoading ? 0 : 10.8, duration: props.finishedLoading ? 0 : 0.2 },
           y: { delay: props.finishedLoading ? 0 : 10.8, duration: props.finishedLoading ? 0 : 0.2 },
         }}
-        className="mt-12"
+        className="mt-12 flex flex-row space-x-6"
       >
         <a href={"/resume.pdf"} target={"_blank"} rel="noreferrer">
           <button className="bg-AAprimary text-AAsecondary border rounded px-4 sm:px-8 py-3 sm:py-4 border-AAsecondary">
             Check out my resume!
           </button>
         </a>
+        <ReactScrollLink to="SomethingIveBuiltSection" spy={true} smooth={true} offset={-100} duration={200}>
+          <button className="bg-AAprimary text-AAsecondary border rounded px-4 sm:px-8 py-3 sm:py-4 border-AAsecondary hover:bg-ResumeButtonHover">
+            View projects
+          </button>
+        </ReactScrollLink>
       </motion.div>
     </div>
   );

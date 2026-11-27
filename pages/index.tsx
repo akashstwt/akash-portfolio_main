@@ -108,8 +108,8 @@ export default function Home() {
 
   console.log("website is rendering...");
   const meta = {
-    title: "Akash Patel - Software Engineer",
-    description: `I've been working on Software development for 3 years straight. Get in touch with me to know more.`,
+    title: "Akash Patel | Full-Stack & AI Developer",
+    description: `I build web platforms, mobile apps and AI products — AI agents, RAG assistants and B2B commerce systems. Get in touch with me to know more.`,
     image: "/",
     type: "website",
   };
@@ -121,15 +121,15 @@ export default function Home() {
         <title>{meta.title}</title>
         <meta name="robots" content="follow, index" />
         <meta content={meta.description} name="description" />
-        <meta property="og:url" content={`https://akash=patel.com`} />
+        <meta property="og:url" content={`https://akash-patel.com`} />
         <link rel="canonical" href={`https://akash-patel.com`} />
         <meta property="og:type" content={meta.type} />
-        <meta property="og:site_name" content="Manu Arora" />
+        <meta property="og:site_name" content="Akash Patel" />
         <meta property="og:description" content={meta.description} />
         <meta property="og:title" content={meta.title} />
         <meta property="og:image" content={meta.image} />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:site" content="@titofabdo" />
+        <meta name="twitter:site" content="@Akashstwt05" />
         <meta name="twitter:title" content={meta.title} />
         <meta name="twitter:description" content={meta.description} />
         <meta name="twitter:image" content={meta.image} />

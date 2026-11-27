@@ -3,9 +3,13 @@ import Img from "../../../components/smallComp/image/Img";
 import ArrowIcon from "../../../components/Icons/ArrowIcon";
 export default function AboutMe(props) {
 
-  const technologies = [
-    ["Nextjs/React", "TypeScript/JavaScript", "Tailwind CSS", "Flutter/Dart", "AWS/Google Cloud"],
-    ["Node.js", "Java", "Firebase", "Supabase", "RESTful APIs"],
+  const technologyGroups = [
+    { name: "AI", items: ["RAG", "AI agents", "LangChain", "OpenAI API", "Claude", "Gemini"] },
+    { name: "Frontend", items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "Zustand"] },
+    { name: "Backend", items: ["Node.js", "Express", "Python", "FastAPI", "Prisma", "BullMQ", "Celery"] },
+    { name: "Mobile", items: ["Flutter", "Dart", "React Native", "Provider", "Riverpod"] },
+    { name: "Data", items: ["PostgreSQL", "MongoDB", "Firestore", "Redis", "Pinecone", "Convex"] },
+    { name: "Cloud", items: ["AWS", "Google Cloud", "Firebase", "Docker", "Vercel", "Supabase", "OpenSearch"] },
   ];
 
   return (
@@ -32,51 +36,45 @@ export default function AboutMe(props) {
 
           <div className="font-Header text-justify">
             <span className="text-gray-400">
-              Hello! My name is Akash, and I&apos;m a passionate <span className="text-AAsecondary"> Full Stack Developer </span> 
-              and <span className="text-AAsecondary"> Flutter Developer </span> with strong problem-solving skills.
-              My journey into programming began when I got inspired by the energy and creativity I saw at 
-              <span className="text-AAsecondary"> hackathons </span>—watching people build and explore new 
-              tech sparked my curiosity and love for development. Since then, I&apos;ve been dedicated to building robust, scalable, and high-performance digital solutions across the stack, using modern frontend and backend technologies, as well as Flutter for mobile platforms.
+              I&apos;m Akash, a <span className="text-AAsecondary"> full-stack and AI developer </span>.
+              <span className="text-AAsecondary"> Hackathons </span> got me into programming. I now build
+              <span className="text-AAsecondary"> AI agent platforms</span>, retrieval-based assistants and
+              <span className="text-AAsecondary"> commerce systems</span>, and mobile apps with
+              <span className="text-AAsecondary"> Flutter </span> and
+              <span className="text-AAsecondary"> React Native</span>.
             </span>
           </div>
 
           <div className="font-Header text-justify">
             <span className="text-gray-400">
-              As a full stack developer, I have hands-on experience with both <span className="text-AAsecondary"> frontend </span> and <span className="text-AAsecondary"> backend development </span>, enabling me to design, develop, and deploy end-to-end solutions. I&apos;ve worked with companies like <span className="text-AAsecondary"> Permissionless, Vayuxi </span> and contributed to impactful projects across various domains. Currently, I&apos;m actively <span className="text-AAsecondary"> exploring Web3 </span> and decentralized technologies to stay ahead in the ever-evolving tech space.
+              I&apos;m currently working as a <span className="text-AAsecondary"> freelancer</span>, building products
+              for clients. I&apos;m also exploring
+              <span className="text-AAsecondary"> Web3</span>.
             </span>
+            {/* EngxLab / Vayuxi ERP — commented out, re-enable later:
+            I founded EngxLab and work as a Senior Application Developer at Vayuxi ERP. I'm also exploring Web3.
+            */}
           </div>
 
             <div className="font-Header tracking-wide text-justify ">
               <span className="text-gray-400  ">
-                I&apos;m always interested to keep learning and improve my skills to make a positive impact in the tech
-                world. Here are some of the technologies I&apos;ve been working with :{" "}
+                Here are some of the technologies I&apos;ve been working with :{" "}
               </span>
             </div>
-            <div className="font-Header tracking-wide flex flex-row space-x-16  justify-center lg:justify-start">
-              <div className="flex flex-row space-x-2 items-center">
-                <div className="flex flex-col space-y-4 sm:text-base text-sm">
-                  {technologies[0].map((tech, index) => {
-                    return (
-                      <div key={index} className="flex flex-row items-center space-x-2">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-6 font-Header tracking-wide">
+              {technologyGroups.map(group => (
+                <div key={group.name} className="flex flex-col space-y-2">
+                  <span className="text-AAsecondary font-mono text-xs">{group.name}</span>
+                  <div className="flex flex-col space-y-1">
+                    {group.items.map(tech => (
+                      <div key={tech} className="flex flex-row items-center space-x-2">
                         <ArrowIcon className={"h-3 w-3 text-AAsecondary"} />
                         <span className="text-gray-400 sm:text-sm text-xs">{tech}</span>
                       </div>
-                    );
-                  })}
+                    ))}
+                  </div>
                 </div>
-              </div>
-              <div className="flex flex-row space-x-2 items-center">
-                <div className="flex flex-col space-y-4 sm:text-base text-sm">
-                  {technologies[1].map((tech, index) => {
-                    return (
-                      <div key={index} className="flex flex-row items-center space-x-2">
-                        <ArrowIcon className={"h-3 w-3 text-AAsecondary"} />
-                        <span className="text-gray-400 sm:text-sm text-xs">{tech}</span>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
+              ))}
             </div>
           </div>
           {/* // ? Image in Desktop and Tablet */}

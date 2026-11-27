@@ -2,7 +2,7 @@ import React from "react";
 import { motion } from "../../../node_modules/framer-motion/dist/framer-motion";
 import ArrowIcon from "../../Icons/ArrowIcon";
 import FeverTokens from "./Descriptions/Permissionless";
-import EnsVision from "./Descriptions/EngxLab";
+// import EnsVision from "./Descriptions/EngxLab"; // EngxLab — commented out, re-enable later
 import Fantasia from "./Descriptions/Gitcode";
 // New job description import
 import VayuxiERP from "./Descriptions/VayuxiERP";
@@ -13,17 +13,17 @@ export default function WhereIHaveWorked() {
   // ? INFORMATIONAL the default value of barRef's class should be at the beginning translate-y-[0px]
   const GetDescription = () => {
     switch (DescriptionJob) {
-      case "Vision":
-        return <EnsVision />;
+      case "VayuxiERP":
+        return <VayuxiERP />;
+      // case "Vision": // EngxLab — commented out, re-enable later
+      //   return <EnsVision />;
       case "FeverTokens":
         return <FeverTokens />;
       case "Fantasia":
         return <Fantasia />;
-      case "VayuxiERP":
-        return <VayuxiERP />;
     }
   };
-  const [DescriptionJob, setDescriptionJob] = React.useState("Vision");
+  const [DescriptionJob, setDescriptionJob] = React.useState("VayuxiERP");
   return (
     <div data-aos="fade-up" className="flex flex-col items-center justify-center py-24 space-y-12 bg-AAprimary">
       {/* // ? Title "Where I've Worked" */}
@@ -56,15 +56,10 @@ const CompaniesBar = props => {
   const [barPosition, setBarPosition] = React.useState<Number>(-8); // Green bar position by the default it's -20px
   const [barAbovePosition, setBarAbovePosition] = React.useState<Number>(0);
   const [companyNameBackgroundColorGreen, setCompanyNameBackgroundColorGreen] = React.useState<boolean[]>([
-    true, // EngxLab
-    false, // (unused)
-    false, // (unused)
+    true, // VayuxiERP
+    // false, // EngxLab — commented out, re-enable later
     false, // Permissionless
-    false, // (unused)
-    false, // (unused)
-    false, // (unused)
     false, // Gitcode
-    false, // VayuxiERP
   ]);
   const CompanyButton = props => {
     return (
@@ -113,38 +108,40 @@ const CompaniesBar = props => {
         <div className="flex flex-row md:flex-col">
           <CompanyButton
             ButtonOrderOfcompanyNameBackgroundColorGreen={0}
-            CompanyName="EngxLab"
+            CompanyName="Vayuxi ERP"
             BarPosition={-10}
             BarAvobePosition={1}
-            DescriptionJob="Vision"
-            CompanyNameBackgroundColorGreen={[true, false, false, false, false, false, false, false, false]}
+            DescriptionJob="VayuxiERP"
+            CompanyNameBackgroundColorGreen={[true, false, false]}
             setDescriptionJob={props.setDescriptionJob}
           />
+          {/* EngxLab — commented out, re-enable later
           <CompanyButton
-            ButtonOrderOfcompanyNameBackgroundColorGreen={3}
+            ButtonOrderOfcompanyNameBackgroundColorGreen={1}
+            CompanyName="EngxLab"
+            BarPosition={150}
+            BarAvobePosition={320}
+            DescriptionJob="Vision"
+            CompanyNameBackgroundColorGreen={[false, true, false, false]}
+            setDescriptionJob={props.setDescriptionJob}
+          />
+          */}
+          <CompanyButton
+            ButtonOrderOfcompanyNameBackgroundColorGreen={1}
             CompanyName="Permissionless"
             BarPosition={150}
-            BarAvobePosition={385}
+            BarAvobePosition={320}
             DescriptionJob="FeverTokens"
-            CompanyNameBackgroundColorGreen={[false, false, false, true, false, false, false, false, false]}
+            CompanyNameBackgroundColorGreen={[false, true, false]}
             setDescriptionJob={props.setDescriptionJob}
           />
           <CompanyButton
-            ButtonOrderOfcompanyNameBackgroundColorGreen={7}
+            ButtonOrderOfcompanyNameBackgroundColorGreen={2}
             CompanyName="Gitcode"
             BarPosition={302}
-            BarAvobePosition={897}
+            BarAvobePosition={640}
             DescriptionJob="Fantasia"
-            CompanyNameBackgroundColorGreen={[false, false, false, false, false, false, false, true, false]}
-            setDescriptionJob={props.setDescriptionJob}
-          />
-          <CompanyButton
-            ButtonOrderOfcompanyNameBackgroundColorGreen={8}
-            CompanyName="Vayuxi ERP Pvt Ltd"
-            BarPosition={450}
-            BarAvobePosition={1200}
-            DescriptionJob="VayuxiERP"
-            CompanyNameBackgroundColorGreen={[false, false, false, false, false, false, false, false, true]}
+            CompanyNameBackgroundColorGreen={[false, false, true]}
             setDescriptionJob={props.setDescriptionJob}
           />
         </div>

@@ -1,10 +1,312 @@
-import Link from "next/link";
 import { useRouter } from "next/router";
 import React from "react";
 import ArrowIcon from "../../Icons/ArrowIcon";
 import Img from "../../smallComp/image/Img";
 import ExternalLink from "../../Icons/ExternalLink";
 
+type FeaturedProject = {
+  category: string;
+  title: string;
+  description: React.ReactNode;
+  highlights?: string[];
+  tags: string[];
+  link?: string;
+  image?: string;
+};
+
+const featuredProjects: FeaturedProject[] = [
+  {
+    category: "AI Platform",
+    title: "Tigeri: Managed AI Agent Platform",
+    description: (
+      <>
+        Multi-tenant platform where <span className="text-AAsecondary">AI agents</span> handle invoices, expenses,
+        payments and admin work over <span className="text-AAsecondary">WhatsApp</span>,{" "}
+        <span className="text-AAsecondary">Telegram</span> and <span className="text-AAsecondary">email</span>, with
+        human approval for sensitive actions. In production for a Singapore wine distributor, cutting processing time
+        from <span className="text-AAsecondary">3 days to 4 hours</span>.
+      </>
+    ),
+    highlights: ["5 autonomous agents", "101 automation API endpoints", "18 scheduled jobs"],
+    tags: ["Next.js", "Python", "FastAPI", "Celery", "Claude", "PostgreSQL", "pgvector", "Redis"],
+    link: "https://www.tigeri.ai/",
+    image: "/projects/tigeri.webp",
+  },
+  {
+    category: "AI / RAG",
+    title: "Knowledge Hub: AI Client Intelligence",
+    description: (
+      <>
+        <span className="text-AAsecondary">RAG assistant</span> that answers questions with cited sources across
+        meetings, tickets, CRM deals, code reviews and chats. Includes client health reports and{" "}
+        <span className="text-AAsecondary">Slack</span> and <span className="text-AAsecondary">Telegram</span> bots.
+      </>
+    ),
+    highlights: ["7-platform ingestion pipeline", "4 switchable AI providers", "Slack & Telegram bots"],
+    tags: ["Next.js", "Node.js", "LangChain", "Pinecone", "BullMQ", "PostgreSQL", "Redis"],
+    image: "/projects/knowledgehub.webp",
+  },
+  {
+    category: "B2B Marketplace",
+    title: "eTradeBazaar: B2B Marketplace",
+    description: (
+      <>
+        Marketplace with <span className="text-AAsecondary">buyer</span>, <span className="text-AAsecondary">seller</span>{" "}
+        and <span className="text-AAsecondary">admin portals</span>, bulk pricing, automated price negotiation,{" "}
+        <span className="text-AAsecondary">KYC verification</span> and shipping integrations.
+      </>
+    ),
+    highlights: ["85 screens", "180+ API endpoints", "77 data models"],
+    tags: ["Next.js", "Node.js", "Express", "Prisma", "PostgreSQL", "Redis", "OpenSearch", "Razorpay"],
+    link: "https://www.etradebazaar.com/",
+    image: "/projects/etradebazaar.png",
+  },
+  {
+    category: "E-commerce",
+    title: "RTS Imaging: Wholesale E-commerce",
+    description: (
+      <>
+        B2B platform for an Australian <span className="text-AAsecondary">printer-supplies distributor</span> with
+        per-customer pricing, a <span className="text-AAsecondary">7-stage order workflow</span>, bulk Excel tools and
+        an <span className="text-AAsecondary">email campaign designer</span>.
+      </>
+    ),
+    highlights: ["~1,900 products", "7-stage order workflow", "Redis caching with fallback"],
+    tags: ["Next.js", "TypeScript", "Firebase", "Firestore", "Upstash Redis", "Resend"],
+    link: "https://rtsimage.com.au/",
+    image: "/projects/RTS.png",
+  },
+  {
+    category: "AI",
+    title: "Iron Saga: AI Interactive Storytelling",
+    description: (
+      <>
+        A story platform where an <span className="text-AAsecondary">LLM narrates each turn live</span> and uses{" "}
+        <span className="text-AAsecondary">vector memory</span> to recall earlier events. Includes a character builder,
+        custom worlds and an in-app gem economy.
+      </>
+    ),
+    highlights: ["Live LLM narration per turn", "Pinecone vector memory recall", "Character builder & custom worlds"],
+    tags: ["Next.js", "TypeScript", "Gemini", "Pinecone", "Firebase", "Zustand"],
+    link: "https://iron-saga.vercel.app/",
+    image: "/projects/ironsaga.webp",
+  },
+  {
+    category: "SaaS / CRM",
+    title: "SOUR CRM: Aesthetic Clinic Management",
+    description: (
+      <>
+        Clinic platform covering <span className="text-AAsecondary">patients</span>, session scheduling,{" "}
+        <span className="text-AAsecondary">invoicing</span>, leads, attendance, consent forms and inventory.
+      </>
+    ),
+    highlights: ["10 feature modules", "3 staff roles (RBAC)", "in-browser PDF generation"],
+    tags: ["Next.js", "TypeScript", "Firebase", "Upstash Redis", "Recharts"],
+    link: "https://www.soulbydrfreedom.com/",
+    image: "/projects/soulcrm.png",
+  },
+];
+
+type OtherProject = {
+  category: string;
+  title: string;
+  description: string;
+  role?: string;
+  tags?: string[];
+  link: string;
+};
+
+const otherProjects: OtherProject[] = [
+  {
+    category: "Web3",
+    title: "Gitcode",
+    description:
+      "Open-source contribution platform for the Web3 ecosystem — curated issues, bounties and GitHub integration to help developers contribute to decentralized projects.",
+    role: "Full-Stack Developer",
+    tags: ["Next.js", "Tailwind CSS", "Node.js", "Ethers.js", "PostgreSQL"],
+    link: "https://www.thegitcode.com/",
+  },
+  {
+    category: "Web3",
+    title: "Real Estate Tokenization",
+    description:
+      "Platform for tokenizing real estate assets on the blockchain.",
+    link: "https://real-state-tokenization.vercel.app/",
+  },
+  {
+    category: "Web3",
+    title: "Chainzoku",
+    description:
+      "Web3 gaming platform — mint your Zoku. Blockchain-based assets with a responsive, interactive frontend built for smooth gameplay.",
+    tags: ["TypeScript", "Starknet", "Arcade", "NFT"],
+    link: "https://starknet-arcades.vercel.app/",
+  },
+  {
+    category: "Client Website",
+    title: "The Diet Remedies",
+    description:
+      "Portfolio website for a dietitian — services, client testimonials, nutrition programs, appointment booking and a blog.",
+    tags: ["Next.js", "React", "Tailwind CSS"],
+    link: "https://www.thedietremedies.com/",
+  },
+  /* EngxLab — commented out, re-enable later
+  {
+    category: "Client Website",
+    title: "EngxLab",
+    description:
+      "Creative studio site — branding, web design, 3D, motion and UI/UX.",
+    role: "Founder / Developer",
+    tags: ["Next.js", "Convex", "PostgreSQL", "TypeScript"],
+    link: "https://engx-lab.vercel.app/",
+  },
+  */
+  {
+    category: "Client Website",
+    title: "World of Vibes",
+    description:
+      "Artist booking platform for bands and performance groups — show scheduling, event management and direct booking inquiries.",
+    tags: ["WordPress", "Booking", "UI/UX"],
+    link: "https://worldofvibes.com/",
+  },
+  {
+    category: "Client Website",
+    title: "Raavana Live",
+    description:
+      "Website for a music artist — showcases performances and lets organizers book shows and send inquiries.",
+    tags: ["WordPress"],
+    link: "https://raavanalive.in/",
+  },
+  {
+    category: "Client Website",
+    title: "Casa Nirvana",
+    description:
+      "Hotel portfolio website — accommodation options, gallery, inquiry forms, location details and amenity highlights.",
+    link: "https://casanirvana.in/",
+  },
+  {
+    category: "Event Website",
+    title: "Ayur Fest",
+    description:
+      "Website for an Ayurveda conference held in November 2024 — event details, schedules and registration.",
+    tags: ["React.js", "JavaScript", "MongoDB", "MySQL"],
+    link: "https://puayurfest.in/",
+  },
+];
+
+const ProjectImage = ({ project }: { project: FeaturedProject }) => {
+  const content = project.image ? (
+    <Img src={project.image} alt={`${project.title} screenshot`} className="w-full rounded h-full" />
+  ) : (
+    <div className="w-full h-full rounded bg-AAtertiary flex flex-col justify-center items-center space-y-2 px-6 text-center">
+      <span className="text-AAsecondary font-mono text-sm">{project.category}</span>
+      <span className="text-gray-200 font-bold text-xl">{project.title.split(":")[0]}</span>
+    </div>
+  );
+  return (
+    <div className="relative w-full h-full">
+      <div className="absolute w-full h-full bg-AAsecondary opacity-10 z-10"></div>
+      <div className="absolute w-full h-full bg-AAprimary opacity-80 z-10"></div>
+      {content}
+    </div>
+  );
+};
+
+const FeaturedCard = ({ project, flip }: { project: FeaturedProject; flip: boolean }) => {
+  const router = useRouter();
+  return (
+    <div data-aos="fade-up" className="relative md:grid md:grid-cols-12 w-full md:h-96">
+      {/* Image side */}
+      <div className="hidden bg-AAprimary z-10 py-4 absolute md:grid grid-cols-12 w-full h-full content-center">
+        <div className={`relative rounded w-full h-full ${flip ? "col-span-7" : "col-start-6 col-span-7"}`}>
+          {project.link ? (
+            <a href={project.link} target="_blank" rel="noreferrer">
+              <div className="absolute w-full h-full rounded bg-AAprimary transition-opacity opacity-50 hover:opacity-0 hover:cursor-pointer duration-300"></div>
+            </a>
+          ) : (
+            <div className="absolute w-full h-full rounded bg-AAprimary opacity-50"></div>
+          )}
+          {project.image ? (
+            <Img src={project.image} alt={`${project.title} screenshot`} className="w-full rounded h-full" />
+          ) : (
+            <div className="w-full h-full rounded bg-AAtertiary border border-AAsecondary/30 flex flex-col justify-center items-center space-y-3 px-8 text-center">
+              <span className="text-AAsecondary font-mono text-sm">{project.category}</span>
+              <span className="text-gray-200 font-bold text-2xl">{project.title.split(":")[0]}</span>
+              <span className="text-gray-500 font-mono text-xs">Screenshot coming soon</span>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Content side */}
+      <div className="md:absolute py-4 md:grid md:grid-cols-12 w-full h-full content-center">
+        {/* background for text in mobile responsive */}
+        <div className={`absolute w-full h-full bg-opacity-70 z-0 ${flip ? "" : "md:order-2"}`}>
+          <ProjectImage project={project} />
+        </div>
+        <div
+          className={`px-8 pt-8 sm:pt-12 md:py-0 flex flex-col space-y-3 ${
+            flip
+              ? "xl:col-span-6 xl:col-start-7 col-start-5 col-span-8 items-start md:items-end"
+              : "xl:col-span-6 col-span-8 items-start md:order-1"
+          }`}
+        >
+          <div className={`flex flex-col space-y-1 z-10 ${flip ? "md:items-end" : ""}`}>
+            <span className="text-AAsecondary text-base">{project.category}</span>
+            {project.link ? (
+              <a href={project.link} target="_blank" rel="noopener noreferrer">
+                <span className="md:text-gray-200 text-AAsecondary font-bold text-xl hover:cursor-pointer">
+                  {project.title}
+                </span>
+              </a>
+            ) : (
+              <span className="md:text-gray-200 text-AAsecondary font-bold text-xl">{project.title}</span>
+            )}
+          </div>
+          <div className={`w-full md:bg-AAtertiary rounded-md py-6 md:p-6 z-10`}>
+            <p className={`text-gray-300 md:text-gray-400 text-left ${flip ? "md:text-right" : ""}`}>
+              {project.description}
+            </p>
+          </div>
+          {project.highlights && (
+            <div className={`z-10 font-mono text-xs text-AAsecondary ${flip ? "md:text-right" : ""}`}>
+              {project.highlights.join("  ·  ")}
+            </div>
+          )}
+          <ul
+            className={`flex flex-wrap w-full text-gray-300 md:text-gray-400 text-sm font-Text2 ${
+              flip ? "md:justify-end" : "md:justify-start"
+            }`}
+          >
+            {project.tags.map(tag => (
+              <span key={tag} className="pr-4 z-10">
+                {tag}
+              </span>
+            ))}
+          </ul>
+          <div className="z-10 flex flex-row items-center space-x-5">
+            {project.link && (
+              <a href={project.link} target={"_blank"} rel="noreferrer">
+                <ExternalLink url={project.link} router={router} />
+              </a>
+            )}
+            {/* Case Study (PDF) links — commented out, re-enable later if you want them back
+            {project.caseStudy && (
+              <a
+                href={project.caseStudy}
+                target={"_blank"}
+                rel="noreferrer"
+                className="font-mono text-xs text-AAsecondary border border-AAsecondary rounded px-3 py-1 hover:bg-ResumeButtonHover"
+              >
+                Case Study (PDF)
+              </a>
+            )}
+            */}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
 
 export default function SomethingIveBuilt() {
   const router = useRouter();
@@ -27,598 +329,42 @@ export default function SomethingIveBuilt() {
         <div className="bg-gray-400 h-[0.2px] w-full xl:w-1/3 md:w-1/2"></div>
       </div>
 
-      <div className="flex flex-col   xl:space-y-36 space-y-8 md:space-y-28">
-        {/* // ? Project 0 - RTS-Imaging E-commerce (Image Right) */}
-        <div data-aos="fade-up" className="relative md:grid md:grid-cols-12 w-full md:h-96">
-          {/* Right image */}
-          <div className="hidden bg-AAprimary z-10  py-4 absolute md:grid grid-cols-12 w-full h-full  content-center">
-            <div className="relative rounded w-full h-full col-start-6 col-span-7 ">
-              <a href="https://rts-e-commerce.vercel.app/" target="_blank" rel="noreferrer">
-                <div className="absolute w-full h-full rounded bg-AAprimary transition-opacity opacity-50 hover:opacity-0 hover:cursor-pointer duration-300"></div>
-              </a>
-              <Img src="/projects/RTS.png" alt={"Project Screen shot"} className={`w-full rounded h-full `} />
-            </div>
-          </div>
-          {/* left Content */}
-          <div className="md:absolute py-4 md:grid md:grid-cols-12 w-full h-full content-center ">
-            {/* background for text in mobile responsive */}
-            <div className="absolute w-full h-full bg-opacity-70 z-0 md:order-2">
-              <div className="relative w-full h-full">
-                <div className="absolute w-full h-full bg-AAsecondary opacity-10 z-10"></div>
-                <div className="absolute w-full h-full bg-AAprimary opacity-80 z-10"></div>
-                <Img src="/projects/RTS.png" alt={"Project Screen shot"} className={`w-full h-full `} />
-              </div>
-            </div>
-            <div className="px-8 pt-8 sm:pt-12 md:py-0 xl:col-span-6 col-span-8 flex flex-col items-start space-y-3 md:order-1">
-              <div className="flex flex-col space-y-1 z-10">
-                <span className="text-AAsecondary text-base">E-commerce Project</span>
-                <a href="https://rts-e-commerce.vercel.app/" target="_blank" rel="noopener noreferrer">
-                  <span className="md:text-gray-200 text-AAsecondary font-bold text-xl hover:cursor-pointer">RTS-Imaging</span>
-                </a>
-              </div>
-              <div className="w-full md:bg-AAtertiary rounded-md py-6 md:p-6 z-10">
-                <p className="text-gray-300 md:text-gray-400 text-left">
-                  Developed a robust <span className="text-AAsecondary">e-commerce website</span> for <span className="text-AAsecondary">RTS-Imaging</span>, specializing in <span className="text-AAsecondary">printers</span> and <span className="text-AAsecondary">printer parts</span>. The platform features advanced product search, secure payment integration, and a seamless shopping experience tailored for B2B and B2C customers.
-                </p>
-              </div>
-              <ul className="flex flex-wrap w-full text-gray-300 md:text-gray-400 text-sm font-Text2 md:justify-start">
-                <span className="pr-4 z-10">Next.js</span>
-                <span className="pr-4 z-10">Redis</span>
-                <span className="pr-4 z-10">Firebase</span>
-                <span className="pr-4 z-10">Stripe</span>
-                <span className="pr-4 z-10">E-commerce</span>
-              </ul>
-              <div className="z-10 flex fle-row space-x-5 ">
-                <a href="https://rts-e-commerce.vercel.app/" target={"_blank"} rel="noreferrer">
-                  <ExternalLink url={"https://rts-e-commerce.vercel.app/"} router={router} />
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
+      {/* // ? Featured projects */}
+      <div className="flex flex-col xl:space-y-36 space-y-8 md:space-y-28">
+        {featuredProjects.map((project, index) => (
+          <FeaturedCard key={project.title} project={project} flip={index % 2 === 1} />
+        ))}
+      </div>
 
-        {/* // ? Project 00 - The Diet Remedie Portfolio (Image Left) */}
-        <div data-aos="fade-up" className="relative md:grid md:grid-cols-12 w-full md:h-96">
-          {/* Left image */}
-          <div className="hidden bg-AAprimary z-10  py-4 absolute md:grid grid-cols-12 w-full h-full  content-center">
-            <div className="relative rounded w-full h-full col-span-7 ">
-              <a href="https://www.thedietremedies.com/" target="_blank" rel="noreferrer">
-                <div className="absolute w-full h-full rounded bg-AAprimary transition-opacity opacity-50 hover:opacity-0 hover:cursor-pointer duration-300"></div>
-              </a>
-              <Img src="/projects/Dietation.png" alt={"Project Screen shot"} className={`w-full rounded h-full `} />
-            </div>
-          </div>
-          {/* right Content */}
-          <div className="md:absolute py-4 md:grid md:grid-cols-12 w-full h-full content-center ">
-            {/* background for text in mobile responsive */}
-            <div className="absolute w-full h-full bg-opacity-70 z-0">
-              <div className="relative w-full h-full">
-                <div className="absolute w-full h-full bg-AAsecondary opacity-10 z-10"></div>
-                <div className="absolute w-full h-full bg-AAprimary opacity-80 z-10"></div>
-                <Img src="/projects/Dietation.png" alt={"Project Screen shot"} className={`w-full h-full `} />
-              </div>
-            </div>
-            <div className="px-8 pt-8 sm:pt-12 md:py-0 xl:col-span-6 xl:col-start-7 col-start-5 col-span-8 flex flex-col items-start md:items-end space-y-3">
-              <div className="flex flex-col space-y-1 md:items-end z-10">
-                <span className="text-AAsecondary text-base">Portfolio Website</span>
-                <a href="https://www.thedietremedies.com/" target="_blank" rel="noopener noreferrer">
-                  <span className="md:text-gray-200 text-AAsecondary font-bold text-xl hover:cursor-pointer">The Diet Remedie</span>
-                </a>
-              </div>
-              <div className="w-full md:bg-AAtertiary rounded-md py-6 md:p-6 z-10">
-                <p className="text-gray-300 md:text-gray-400 text-left md:text-right">
-                  Built a modern <span className="text-AAsecondary">portfolio website</span> for a dietitian, <span className="text-AAsecondary">The Diet Remedie</span>, to showcase services, client testimonials, and nutrition programs. The site features a clean design, appointment booking, and a blog for sharing health tips and diet plans.
-                </p>
-              </div>
-              <ul className="flex flex-wrap w-full text-gray-300 md:text-gray-400 text-sm font-Text2 md:justify-end">
-                <span className="pr-4 z-10">Next.js</span>
-                <span className="pr-4 z-10">React.js</span>
-                <span className="pr-4 z-10">Tailwind CSS</span>
-                <span className="pr-4 z-10">Portfolio</span>
-                <span className="pr-4 z-10">Booking</span>
-              </ul>
-              <div className="z-10 flex fle-row space-x-5 ">
-                <a href="https://www.thedietremedies.com/" target={"_blank"} rel="noreferrer">
-                  <ExternalLink url={"https://www.thedietremedies.com/"} router={router} />
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-        {/* // TODO : to here  */}
-        {/* // ?  Project  1 Ens Vision */}
-        <div data-aos="fade-up" className="relative md:grid md:grid-cols-12 w-full md:h-96  ">
-          {/* Left image */}
-          <div
-            className="hidden bg-AAprimary z-10  py-4 
-          absolute md:grid grid-cols-12 w-full h-full  content-center "
-          >
-            <div className="relative rounded w-full h-full col-start-6 col-span-7 ">
-              <a href={"https://chain-zoku.vercel.app/"} target="_blank" rel="noreferrer">
-                <div
-                  className="absolute w-full h-full rounded bg-AAprimary 
-           transition-opacity opacity-50 hover:opacity-0 hover:cursor-pointer duration-300"
-                ></div>
-              </a>
-              <Img src={"/projects/Chainzoku.png"} alt={"Project Screen shot"} className={`w-full rounded h-full `} />
-            </div>
-          </div>
-
-          {/* right Content */}
-          <div className=" md:absolute py-4  md:grid md:grid-cols-12 w-full h-full  content-center ">
-            {/* background for text in mobile responsive */}
-            <div className="absolute w-full h-full bg-opacity-70 z-0 md:order-2">
-              <div className="relative w-full h-full">
-                <div className="absolute w-full h-full bg-AAsecondary opacity-10 z-10"></div>
-                <div className="absolute w-full h-full bg-AAprimary opacity-80 z-10"></div>
-                <Img src={"/projects/Chainzoku.png"} alt={"Project Screen shot"} className={`w-full h-full`} />
-              </div>
-            </div>
-
+      {/* // ? Other noteworthy projects */}
+      <div data-aos="fade-up" className="flex flex-col space-y-6">
+        <span className="text-center text-gray-200 opacity-85 font-bold tracking-wider text-lg md:text-xl">
+          Other Noteworthy Projects
+        </span>
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {otherProjects.map(project => (
             <div
-              className="px-8 pt-8 sm:pt-12 md:py-0 xl:col-span-6   
-            col-span-8 flex flex-col items-start  space-y-3 md:order-1"
+              key={project.title}
+              className="bg-AAtertiary rounded-md p-6 flex flex-col space-y-3 hover:-translate-y-2 duration-300"
             >
-              <div className="flex flex-col space-y-1  z-10">
-                <span className="text-AAsecondary text-base">Chainzoku</span>
-                <a href="https://chain-zoku.vercel.app/" target="_blank" rel="noopener noreferrer">
-                  <span className=" md:text-gray-200 text-AAsecondary font-bold text-xl hover:cursor-pointer">
-                    Mint your Zoku
-                  </span>
+              <div className="flex flex-row justify-between items-center">
+                <span className="text-AAsecondary font-mono text-xs">{project.category}</span>
+                <a href={project.link} target={"_blank"} rel="noreferrer">
+                  <ExternalLink url={project.link} router={router} />
                 </a>
               </div>
-              <div className="w-full md:bg-AAtertiary rounded-md py-6 md:p-6  z-10">
-                <p className="text-gray-300 md:text-gray-400 text-left md:text-left ">
-                It&apos;s an immersive <span className="text-AAsecondary"> Web3 gaming platform </span> featuring an attractive and highly 
-                <span className="text-AAsecondary"> responsive frontend </span> that delivers seamless gameplay experiences. 
-                Built with a focus on performance and user interaction, the platform integrates <span className="text-AAsecondary"> blockchain-based assets </span> 
-                and interactive UI components to elevate <span className="text-AAsecondary"> next-gen gaming </span>.
-                </p>
-              </div>
-              <ul
-                className="flex flex-wrap w-full text-gray-300 md:text-gray-400
-               text-sm font-Text2 md:justify-start"
-              >
-                <span className="pr-4 z-10">Typescript</span>
-                <span className="pr-4 z-10">Starknet</span>
-                <span className="pr-4 z-10">Arcade</span>
-                <span className="pr-4 z-10">Nft</span>
-                <span className="pr-4 z-10">web3 gaming</span>
-              </ul>
-              <div className="z-10 flex fle-row space-x-5 ">
-                {/* <GithubIcon link="https://github.com/akashstwt/Ypredict" /> */}
-                <a href="https://chain-zoku.vercel.app/" target={"_blank"} rel="noreferrer">
-                  <ExternalLink url={""} router={router} />
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* // ?  Project 2 - YpredictAI */}
-
-        <div data-aos="fade-up" className="relative md:grid md:grid-cols-12 w-full md:h-96 ">
-          {/* Left image */}
-          <div
-            className="hidden bg-AAprimary z-10  py-4 
-          absolute md:grid grid-cols-12 w-full h-full  content-center"
-          >
-            <div className="relative rounded w-full h-full col-span-7 ">
-              {/* <Link href={"https://worldofvibes.com/"}>
-                <div
-                  // onClick={}
-                  className="absolute w-full h-full rounded bg-AAsecondary 
-           transition-opacity opacity-20 hover:opacity-0 hover:cursor-pointer duration-300"
-                ></div>
-              </Link> */}
-
-              <a href="https://engx-lab.vercel.app/" target={"_blank"} rel="noreferrer">
-                <div
-                  // onClick={}
-                  className="absolute w-full h-full rounded bg-AAprimary 
-           transition-opacity opacity-30 hover:opacity-0 hover:cursor-pointer duration-300"
-                ></div>
-              </a>
-
-              <Img src={"/projects/Engxlab.png"} alt={"Project Screen shot"} className={`w-full rounded h-full `} />
-            </div>
-          </div>
-
-          {/* right Content */}
-          <div className=" md:absolute py-4  md:grid md:grid-cols-12 w-full h-full  content-center ">
-            {/* background for text in mobile responsive */}
-            <div className="absolute w-full h-full bg-opacity-70 z-0">
-              <div className="relative w-full h-full">
-                <div className="absolute w-full h-full bg-AAsecondary opacity-10 z-10"></div>
-                <div className="absolute w-full h-full bg-AAprimary opacity-80 z-10"></div>
-                <Img src={"/projects/Engxlab.png"} alt={"Project Screen shot"} className={`w-full h-full `} />
-              </div>
-            </div>
-
-            <div
-              className="px-8 pt-8 sm:pt-12 md:py-0 xl:col-span-6 xl:col-start-7 col-start-5 
-            col-span-8 flex flex-col items-start md:items-end space-y-3"
-            >
-              <div className="flex flex-col space-y-1 md:items-end z-10">
-                <span className="text-AAsecondary text-base">Recent Project</span>
-                <a href="https://engx-lab.vercel.app/" target="_blank" rel="noopener noreferrer">
-                  <span className=" md:text-gray-200 text-AAsecondary font-bold text-xl hover:cursor-pointer">
-                    EngxLab
-                  </span>
-                </a>
-              </div>
-              <div className="w-full md:bg-AAtertiary rounded-md py-6 md:p-6  z-10">
-                <p className="text-gray-300 md:text-gray-400 text-left ">
-                It&apos;s a modern <span className="text-AAsecondary"> digital solutions agency </span> that empowers businesses with cutting-edge 
-                <span className="text-AAsecondary"> Web3 products </span>, intelligent <span className="text-AAsecondary"> AI agents </span>, and scalable 
-                <span className="text-AAsecondary"> SaaS solutions </span>. Tailored for innovation-driven companies, the platform bridges 
-                <span className="text-AAsecondary"> next-gen technologies </span> with real-world impact through expert-driven development and seamless integration.
-                </p>
-              </div>
-              <ul
-                className="flex flex-wrap w-full text-gray-300 md:text-gray-400
-               text-sm font-Text2 md:justify-end"
-              >
-                <span className="pr-4 z-10">Next.js</span>
-                <span className="pr-4 z-10">Convex</span>
-                <span className="pr-4 z-10">Postgress</span>
-                <span className="pr-4 z-10">Typescript</span>
-              </ul>
-              <div className="z-10 flex fle-row space-x-5 ">
-                <div className="z-10 flex fle-row space-x-5 ">
-                  {/* <GithubIcon link="https://github.com/" /> */}
-                  <a href="https://engx-lab.vercel.app/" target={"_blank"} rel="noreferrer">
-                    <ExternalLink url={""} router={router} />
-                  </a>
+              <span className="text-gray-200 font-bold text-lg">{project.title}</span>
+              <p className="text-gray-400 text-sm">{project.description}</p>
+              {project.role && <span className="text-AAsecondary font-mono text-xs">Role: {project.role}</span>}
+              {project.tags && (
+                <div className="flex flex-wrap font-mono text-xs text-gray-400 space-x-3 pt-1">
+                  {project.tags.map(tag => (
+                    <span key={tag}>{tag}</span>
+                  ))}
                 </div>
-              </div>
+              )}
             </div>
-          </div>
-        </div>
-
-        {/* // ?  Project 2 - FeverTokens */}
-        <div data-aos="fade-up" className="relative md:grid md:grid-cols-12 w-full md:h-96  ">
-          {/* Left image */}
-          <div
-            className="hidden bg-AAprimary z-10  py-4 
-          absolute md:grid grid-cols-12 w-full h-full  content-center "
-          >
-            <div className="relative rounded w-full h-full col-start-6 col-span-7 ">
-              <a href={"https://worldofvibes.com/"} target="_blank" rel="noreferrer">
-                <div
-                  className="absolute w-full h-full rounded bg-AAprimary 
-           transition-opacity opacity-50 hover:opacity-0 hover:cursor-pointer duration-300"
-                ></div>
-              </a>
-              <Img src={"/projects/world-of-vibes.jpg"} alt={"Project Screen shot"} className={`w-full rounded h-full `} />
-            </div>
-          </div>
-
-          {/* right Content */}
-          <div className=" md:absolute py-4  md:grid md:grid-cols-12 w-full h-full  content-center ">
-            {/* background for text in mobile responsive */}
-            <div className="absolute w-full h-full bg-opacity-70 z-0 md:order-2">
-              <div className="relative w-full h-full">
-                <div className="absolute w-full h-full bg-AAsecondary opacity-10 z-10"></div>
-                <div className="absolute w-full h-full bg-AAprimary opacity-80 z-10"></div>
-                <Img src={"/projects/world-of-vibes.jpg"} alt={"Project Screen shot"} className={`w-full h-full`} />
-              </div>
-            </div>
-
-            <div
-              className="px-8 pt-8 sm:pt-12 md:py-0 xl:col-span-6   
-            col-span-8 flex flex-col items-start  space-y-3 md:order-1"
-            >
-              <div className="flex flex-col space-y-1  z-10">
-                <span className="text-AAsecondary text-base">Recent Project</span>
-                <a href="https://worldofvibes.com/" target="_blank" rel="noopener noreferrer">
-                  <span className=" md:text-gray-200 text-AAsecondary font-bold text-xl hover:cursor-pointer">
-                    World of Vibes
-                  </span>
-                </a>
-              </div>
-              <div className="w-full md:bg-AAtertiary rounded-md py-6 md:p-6  z-10">
-                <p className="text-gray-300 md:text-gray-400 text-left">
-                It&apos;s a professional <span className="text-AAsecondary"> artist booking platform </span> 
-                designed for bands and performance groups, offering easy <span className="text-AAsecondary"> show scheduling </span>, 
-                <span className="text-AAsecondary"> event management </span>, and direct <span className="text-AAsecondary"> inquiries </span> 
-                from organizers. The site showcases their <span className="text-AAsecondary"> portfolio </span>, past 
-                <span className="text-AAsecondary"> performances </span>, and allows fans and clients to 
-                <span className="text-AAsecondary"> book shows </span> with just a few clicks.
-                </p>
-              </div>
-              <ul
-                className="flex flex-wrap w-full text-gray-300 md:text-gray-400
-               text-sm font-Text2 md:justify-start"
-              >
-                <span className="pr-4 z-10">Wordpress</span>
-                <span className="pr-4 z-10">Booking</span>
-                <span className="pr-4 z-10">UI/UX</span>
-                <span className="pr-4 z-10">Portfolio</span>
-              </ul>
-              <div className="z-10 flex fle-row space-x-5 ">
-                {/* <GithubIcon link="https://github.com/akashstwt/Ypredict" /> */}
-                <a href="https://worldofvibes.com/" target={"_blank"} rel="noreferrer">
-                  <ExternalLink url={"https://worldofvibes.com/"} router={router} />
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-        {/* // ?  Project  3*/}
-        <div data-aos="fade-up" className="relative md:grid md:grid-cols-12 w-full md:h-96 ">
-          {/* Left image */}
-          <div
-            className="hidden bg-AAprimary z-10  py-4 
-          absolute md:grid grid-cols-12 w-full h-full  content-center"
-          >
-            <div className="relative rounded w-full h-full col-span-7 ">
-              <Link href={"https://www.thegitcode.com/"}>
-                <div
-                  // onClick={}
-                  className="absolute w-full h-full rounded bg-AAsecondary 
-           transition-opacity opacity-10 hover:opacity-0 hover:cursor-pointer duration-300"
-                ></div>
-              </Link>
-
-              <Img src={"/projects/gitcode.png"} alt={"Project Screen shot"} className={`w-full rounded h-full `} />
-            </div>
-          </div>
-
-          {/* right Content */}
-          <div className=" md:absolute py-4  md:grid md:grid-cols-12 w-full h-full  content-center ">
-            {/* background for text in mobile responsive */}
-            <div className="absolute w-full h-full bg-opacity-70 z-0">
-              <div className="relative w-full h-full">
-                <div className="absolute w-full h-full bg-AAsecondary opacity-10 z-10"></div>
-                <div className="absolute w-full h-full bg-AAprimary opacity-80 z-10"></div>
-                <Img src={"/projects/gitcode.png"} alt={"Project Screen shot"} className={`w-full h-full `} />
-              </div>
-            </div>
-
-            <div
-              className="px-8 pt-8 sm:pt-12 md:py-0 xl:col-span-6 xl:col-start-7 col-start-5 
-            col-span-8 flex flex-col items-start md:items-end space-y-3"
-            >
-              <div className="flex flex-col space-y-1 md:items-end z-10">
-                <span className="text-AAsecondary text-base">Recent Project</span>
-                <Link href={"https://www.thegitcode.com/"}>
-                  <span className=" md:text-gray-200 text-AAsecondary font-bold text-xl hover:cursor-pointer">
-                    Gitcode
-                  </span>
-                </Link>
-              </div>
-              <div className="w-full md:bg-AAtertiary rounded-md py-6 md:p-6  z-10">
-                <p className="text-gray-300 md:text-gray-400 text-left md:text-right">
-                It&apos;s an <span className="text-AAsecondary"> open source contribution </span> platform focused on the 
-                <span className="text-AAsecondary"> Web3 ecosystem </span>, enabling developers to discover, collaborate, and contribute to innovative 
-                <span className="text-AAsecondary"> decentralized projects </span>. The platform features curated 
-                <span className="text-AAsecondary"> issues </span>, <span className="text-AAsecondary"> bounties </span>, and seamless 
-                <span className="text-AAsecondary"> GitHub integration </span> to foster meaningful blockchain development.
-                </p>
-              </div>
-              <ul
-                className="flex flex-wrap w-full text-gray-300 md:text-gray-400
-               text-sm font-Text2 md:justify-end"
-              >
-                <span className="pr-4 z-10">Github</span>
-                <span className="pr-4 z-10">Next.js</span>
-                <span className="pr-4 z-10">Tailwind CSS</span>
-                <span className="pr-4 z-10">TypeScript</span>
-              </ul>
-              <div className="z-10 flex fle-row space-x-5 ">
-                {/* <GithubIcon link="https://github.com/akashstwthttps://worldofvibes.com/" /> */}
-                <ExternalLink url={"https://www.thegitcode.com/"} router={router} />
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* // ?  Project 4 */}
-        <div data-aos="fade-up" className="relative md:grid md:grid-cols-12 w-full md:h-96  ">
-          {/* Left image */}
-          <div
-            className="hidden bg-AAprimary z-10  py-4 
-          absolute md:grid grid-cols-12 w-full h-full  content-center "
-          >
-            <div className="relative rounded w-full h-full col-start-6 col-span-7 ">
-              <Link href={"https://raavanalive.in/"}>
-                <div
-                  className="absolute w-full h-full rounded bg-AAsecondary 
-           transition-opacity opacity-10 hover:opacity-0 hover:cursor-pointer duration-300"
-                ></div>
-              </Link>
-              <Img src={"/projects/raavana-live.jpg"} alt={"Project Screen shot"} className={`w-full rounded h-full `} />
-            </div>
-          </div>
-
-          {/* right Content */}
-          <div className=" md:absolute py-4  md:grid md:grid-cols-12 w-full h-full  content-center ">
-            {/* background for text in mobile responsive */}
-            <div className="absolute w-full h-full bg-opacity-70 z-0 md:order-2">
-              <div className="relative w-full h-full">
-                <div className="absolute w-full h-full bg-AAsecondary opacity-10 z-10"></div>
-                <div className="absolute w-full h-full bg-AAprimary opacity-80 z-10"></div>
-                <Img src={"/projects/raavana-live.jpg"} alt={"Project Screen shot"} className={`w-full h-full`} />
-              </div>
-            </div>
-
-            <div
-              className="px-8 pt-8 sm:pt-12 md:py-0 xl:col-span-6   
-            col-span-8 flex flex-col items-start  space-y-3 md:order-1"
-            >
-              <div className="flex flex-col space-y-1  z-10">
-                <span className="text-AAsecondary text-base">Recent Project</span>
-                <Link href={"https://raavanalive.in/"}>
-                  <span className=" md:text-gray-200 text-AAsecondary font-bold text-xl hover:cursor-pointer">
-                    Raavana Live
-                  </span>
-                </Link>
-              </div>
-              <div className="w-full md:bg-AAtertiary rounded-md py-6 md:p-6  z-10">
-                <p className="text-gray-300 md:text-gray-400 text-left ">
-                It&apos;s a personal <span className="text-AAsecondary"> artist portfolio </span> designed to showcase unique 
-                <span className="text-AAsecondary"> artwork </span>, creative <span className="text-AAsecondary"> projects </span>, and professional 
-                <span className="text-AAsecondary"> exhibitions </span>. The site features an engaging <span className="text-AAsecondary"> gallery </span>, 
-                <span className="text-AAsecondary"> about section </span>, and <span className="text-AAsecondary"> contact form </span> 
-                to connect with potential clients and collaborators.
-
-                </p>
-              </div>
-              <ul
-                className="flex flex-wrap w-full text-gray-300 md:text-gray-400
-               text-sm font-Text2 md:justify-start"
-              >
-                <span className="pr-4 z-10">WordPress</span>
-                <span className="pr-4 z-10">Data collecting</span>
-                <span className="pr-4 z-10">Location</span>
-              </ul>
-              <div className="z-10 flex fle-row space-x-5 ">
-                {/* <GithubIcon link="https://github.com/akashstwt/DataPuller" /> */}
-                <ExternalLink url={"https://raavanalive.in/"} router={router} />
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* // ? Project 5 */}
-        <div data-aos="fade-up" className="relative md:grid md:grid-cols-12 w-full md:h-96">
-          {/* Left image */}
-          <div
-            className="hidden bg-AAprimary z-10  py-4 
-          absolute md:grid grid-cols-12 w-full h-full  content-center"
-          >
-            <div className="relative rounded w-full h-full col-span-7 ">
-              <a href="https://casanirvana.in/" target={"_blank"} rel="noreferrer">
-                <div
-                  // onClick={}
-                  className="absolute w-full h-full rounded bg-AAprimary 
-           transition-opacity opacity-50 hover:opacity-0 hover:cursor-pointer duration-300"
-                ></div>
-              </a>
-
-              <Img src={"/projects/CasaNirvana.png"} alt={"Project Screen shot"} className={`w-full rounded h-full `} />
-            </div>
-          </div>
-
-          {/* right Content */}
-          <div className=" md:absolute py-4  md:grid md:grid-cols-12 w-full h-full  content-center ">
-            {/* background for text in mobile responsive */}
-            <div className="absolute w-full h-full bg-opacity-70 z-0">
-              <div className="relative w-full h-full">
-                <div className="absolute w-full h-full bg-AAsecondary opacity-10 z-10"></div>
-                <div className="absolute w-full h-full bg-AAprimary opacity-80 z-10"></div>
-                <Img src={"/projects/CasaNirvana.png"} alt={"Project Screen shot"} className={`w-full h-full `} />
-              </div>
-            </div>
-            <div className="absolute w-full   rounded  ml-4 mt-2  text-end pr-8">
-              <div className="w-full"></div>
-              <span className="text-AAsecondary sm:text-lg bg-AAprimary px-2 py-1 rounded"></span>
-            </div>
-            <div
-              className="px-8 pt-8 sm:pt-12 md:py-0 xl:col-span-6 xl:col-start-7 col-start-5 
-            col-span-8 flex flex-col items-start md:items-end sm:space-y-3 space-y-1"
-            >
-              <div className="flex flex-col space-y-1 md:items-end z-10">
-                <span className="text-AAsecondary text-base">Recent Project</span>
-                <a href="https://casanirvana.in/" target={"_blank"} rel="noreferrer">
-                  <span className=" md:text-gray-200 text-AAsecondary font-bold text-xl hover:cursor-pointer">
-                    Casa Nirvana
-                  </span>
-                </a>
-              </div>
-              <div className="w-full md:bg-AAtertiary rounded-md py-6 md:p-6  z-10">
-                <p className="text-gray-300 md:text-gray-400 text-left md:text-left">
-                It&apos;s a hotel <span className="text-AAsecondary"> portfolio website </span> 
-                that showcases elegant <span className="text-AAsecondary"> accommodation options </span>, immersive 
-                <span className="text-AAsecondary"> gallery experiences </span>, seamless 
-                <span className="text-AAsecondary"> inquiry forms </span>, <span className="text-AAsecondary"> location details </span>, and 
-                <span className="text-AAsecondary"> amenity highlights </span>. Currently in the <span className="text-AAsecondary"> Initiation phase </span>.
-                </p>
-              </div>
-              <ul
-                className="flex flex-wrap w-full text-gray-300 md:text-gray-400
-               text-sm font-Text2 md:justify-end"
-              >
-                <span className="pr-4 z-10">Appointment</span>
-                <span className="pr-4 z-10">Management</span>
-                <span className="pr-4 z-10">Scheduling</span>
-                <span className="pr-4 z-10">Booking</span>
-              </ul>
-              <div className="z-10 flex fle-row space-x-5 sm:pt-0 pt-2">
-                {/* <GithubIcon link="https://github.com/akashstwt/haircut" /> */}
-                <a href="https://casanirvana.in/" target={"_blank"} rel="noreferrer">
-                  <ExternalLink url={"https://casanirvana.in/"} router={router} />
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* // ?  Project 6 */}
-        <div data-aos="fade-up" className="relative md:grid md:grid-cols-12 w-full md:h-96  ">
-          {/* Left image */}
-          <div
-            className="hidden bg-AAprimary z-10  py-4 
-          absolute md:grid grid-cols-12 w-full h-full  content-center "
-          >
-            <div className="relative rounded w-full h-full col-start-6 col-span-7 ">
-              <a href="https://puayurfest.in/" target={"_blank"} rel="noreferrer">
-                <div
-                  className="absolute w-full h-full rounded bg-AAprimary 
-           transition-opacity opacity-60 hover:opacity-0 hover:cursor-pointer duration-300"
-                ></div>
-              </a>
-
-              <Img src={"/projects/ayurveda.jpg"} alt={"Project Screen shot"} className={`w-full rounded h-full `} />
-            </div>
-          </div>
-
-          {/* right Content */}
-          <div className=" md:absolute py-4  md:grid md:grid-cols-12 w-full h-full  content-center ">
-            {/* background for text in mobile responsive */}
-            <div className="absolute w-full h-full bg-opacity-70 z-0 md:order-2">
-              <div className="relative w-full h-full">
-                <div className="absolute w-full h-full bg-AAprimary opacity-50 z-10"></div>
-                <div className="absolute w-full h-full bg-AAprimary opacity-80 z-10"></div>
-                <Img src={"/projects/ayurveda.jpg"} alt={"Project Screen shot"} className={`w-full h-full`} />
-              </div>
-            </div>
-
-            <div
-              className="px-8 pt-8 sm:pt-12 md:py-0 xl:col-span-6   
-            col-span-8 flex flex-col items-start  sm:space-y-3 md:order-1"
-            >
-              <div className="flex flex-col space-y-1  z-10">
-                <span className="text-AAsecondary text-base">Recent Project</span>
-                <a href="https://puayurfest.in/" target={"_blank"} rel="noreferrer">
-                  <span className=" md:text-gray-200 text-AAsecondary font-bold text-xl hover:cursor-pointer">
-                    Ayur Fest
-                  </span>
-                </a>
-              </div>
-              <div className="w-full md:bg-AAtertiary rounded-md py-6 md:p-6  z-10">
-                <p className="text-gray-300 md:text-gray-400 text-left ">
-                Ayur Fest is a comprehensive <span className="text-AAsecondary">Event Management system </span> 
-                designed to simplify and streamline how college events are discovered and attended. From cultural 
-                fests to academic seminars, students can explore upcoming events and book tickets directly through 
-                the platform, making participation seamless and exciting.
-                </p>
-              </div>
-              <ul
-                className="flex flex-wrap w-full text-gray-300 md:text-gray-400
-               text-sm font-Text2 md:justify-start"
-              >
-                <span className="pr-4 z-10">React.js</span>
-                <span className="pr-4 z-10">JavaScript</span>
-                <span className="pr-4 z-10">MongoDB</span>
-                <span className="pr-4 z-10">MySQL</span>
-              </ul>
-              <div className="z-10 flex fle-row space-x-5 sm:pt-0 pt-2">
-                <ExternalLink url={"https://puayurfest.in/"} router={router} />
-              </div>
-            </div>
-          </div>
+          ))}
         </div>
       </div>
     </div>

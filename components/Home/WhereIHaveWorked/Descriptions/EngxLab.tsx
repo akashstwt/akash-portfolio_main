@@ -5,16 +5,16 @@ import { getTasksTextWithHighlightedKeyword } from "./taskAndType";
 export default function EngxLab() {
   const tasks = [
     {
-      text: "Founded and built a tech agency delivering tailored Web2, Web3, and AI solutions to startups and enterprises across various industries.",
-      keywords: ["Founder", "Web2", "Web3", "AI", "tech agency", "solutions"],
+      text: "Founded a tech agency delivering Web2, Web3 and AI solutions to startups and enterprises.",
+      keywords: ["Founded", "Web2", "Web3", "AI", "tech agency", "solutions"],
     },
     {
-      text: "Led the design and development of client products including dApps, websites, and AI-powered tools using modern frameworks and cloud infrastructure.",
-      keywords: ["dApps", "AI tools", "web development", "cloud", "modern frameworks"],
+      text: "Led design and development of client products, including dApps, websites and AI tools.",
+      keywords: ["dApps", "AI tools", "design", "development", "client products"],
     },
     {
-      text: "Collaborated with clients to define technical requirements, built scalable MVPs, and integrated APIs for seamless business workflows.",
-      keywords: ["client collaboration", "MVP", "API integration", "scalability", "business workflows"],
+      text: "Defined requirements with clients, built scalable MVPs and integrated APIs.",
+      keywords: ["requirements", "scalable MVPs", "integrated APIs", "clients"],
     },
   ];
 
@@ -24,10 +24,10 @@ export default function EngxLab() {
         <div className="flex flex-col spacey-y-2">
           {/* Title */}
           <span className="text-gray-100 sm:text-lg text-sm font-Arimo tracking-wide">
-            Founder / Devloper <span className="text-AAsecondary">@ web3 / AI</span>
+            Founder / Developer <span className="text-AAsecondary">@ EngxLab</span>
           </span>
           {/* Date */}
-          <span className="font-mono text-xs text-gray-500">Started at Feb 2025</span>
+          <span className="font-mono text-xs text-gray-500">Feb 2025 - Present</span>
           <span
             className="font-mono text-xs text-AAsecondary hover:cursor-pointer"
             // set text size on style attribute
